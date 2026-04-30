@@ -3,82 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GUMBO | MLB Market Pulse</title>
+    <title>TERMINAL | MLB Market Feed</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        body { background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif; }
-        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
-        .glow-green { text-shadow: 0 0 10px #22c55e; color: #22c55e; }
-        .glow-red { text-shadow: 0 0 10px #ef4444; color: #ef4444; }
-        .card-hover:hover { border-color: #3b82f6; transform: translateY(-2px); transition: all 0.3s ease; }
+        body { background-color: #020617; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.05); }
+        .glow-green { color: #4ade80; text-shadow: 0 0 8px rgba(74, 222, 128, 0.4); }
+        .glow-red { color: #f87171; text-shadow: 0 0 8px rgba(248, 113, 113, 0.4); }
+        tr { border-bottom: 1px solid rgba(255,255,255,0.03); transition: background 0.2s; }
+        tr:hover { background: rgba(255,255,255,0.02); }
     </style>
 </head>
-<body class="p-6">
+<body class="p-4 md:p-12">
 
-    <div class="max-w-7xl mx-auto flex justify-between items-center mb-8">
-        <div>
-            <h1 class="text-3xl font-black tracking-tighter text-blue-500">GUMBO <span class="text-white">TERMINAL</span></h1>
-            <p class="text-slate-400 text-sm">Real-time MLB Arbitrage & Market Lag Detection</p>
-        </div>
-        <div class="flex gap-4">
-            <div class="glass px-4 py-2 rounded-lg border border-blue-500/30">
-                <span class="text-xs block text-slate-400">NEXT REFRESH</span>
-                <span id="countdown" class="font-mono text-xl text-blue-400">60s</span>
+    <div class="max-w-3xl mx-auto">
+        <div class="flex justify-between items-end mb-10">
+            <div>
+                <h1 class="text-3xl font-black tracking-tighter text-white">MLB <span class="text-blue-500">TERMINAL</span></h1>
+                <p class="text-slate-500 text-[10px] uppercase tracking-[0.2em] font-bold">Florida Market Feed</p>
             </div>
-            <button onclick="fetchOdds()" class="bg-blue-600 hover:bg-blue-500 px-6 py-2 rounded-lg font-bold transition">
-                REFRESH NOW
-            </button>
-        </div>
-    </div>
-
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div class="glass p-4 rounded-xl">
-            <span class="text-slate-400 text-xs">MARKET STATUS</span>
-            <div class="flex items-center gap-2 mt-1">
-                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                <span class="font-bold text-lg">MLB LIVE</span>
+            <div class="text-right">
+                <span id="countdown" class="font-mono text-xl text-blue-500/80">60s</span>
+                <div class="text-[9px] text-slate-600 uppercase mt-1">Next Sync</div>
             </div>
         </div>
-        <div class="glass p-4 rounded-xl">
-            <span class="text-slate-400 text-xs">FASTEST SOURCE</span>
-            <div class="font-bold text-lg mt-1 text-orange-400">Gumbo (The-Odds-API)</div>
-        </div>
-        <div class="glass p-4 rounded-xl">
-            <span class="text-slate-400 text-xs">TARGET MARKET</span>
-            <div class="font-bold text-lg mt-1 text-purple-400">Hard Rock Moneyline</div>
-        </div>
-    </div>
 
-    <div class="max-w-7xl mx-auto glass rounded-2xl overflow-hidden">
-        <table class="w-full text-left">
-            <thead>
-                <tr class="bg-slate-800/50 text-slate-400 text-xs uppercase tracking-widest">
-                    <th class="p-4">Team (City For)</th>
-                    <th class="p-4">Hard Rock %</th>
-                    <th class="p-4">Gumbo %</th>
-                    <th class="p-4">Edge (Diff)</th>
-                    <th class="p-4">HR Line</th>
-                    <th class="p-4">Opponent</th>
-                </tr>
-            </thead>
-            <tbody id="oddsBody">
+        <div class="glass rounded-xl overflow-hidden">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="bg-white/5 text-slate-500 text-[10px] uppercase tracking-widest">
+                        <th class="p-5 font-medium">Team</th>
+                        <th class="p-5 font-medium text-center">Hard Rock %</th>
+                        <th class="p-5 font-medium text-center">Market %</th>
+                        <th class="p-5 font-medium text-right text-blue-400">Edge</th>
+                    </tr>
+                </thead>
+                <tbody id="oddsBody" class="font-medium text-sm">
+                    <tr>
+                        <td colspan="4" class="p-10 text-center text-slate-600 animate-pulse">Establishing Connection...</td>
+                    </tr>
                 </tbody>
-        </table>
+            </table>
+        </div>
+        
+        <div class="mt-6 flex justify-between items-center px-2">
+            <div class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
+                <span class="text-[10px] text-slate-500 uppercase tracking-widest">FL Node Active</span>
+            </div>
+            <button onclick="fetchOdds()" class="text-[10px] text-slate-400 hover:text-white transition uppercase tracking-widest border-b border-slate-700">Manual Override</button>
+        </div>
     </div>
 
     <script>
         const API_KEY = '25bafa02832145bbfc9cce3e84332668';
         let timeLeft = 60;
 
-        function calculateWinProb(american) {
-            if (american === "N/A") return 0;
-            const odds = parseFloat(american);
-            return odds > 0 ? (100 / (odds + 100)) : (Math.abs(odds) / (Math.abs(odds) + 100));
+        function getProb(american) {
+            if (!american || american === "N/A") return 0;
+            const n = parseFloat(american);
+            return n > 0 ? (100 / (n + 100)) : (Math.abs(n) / (Math.abs(n) + 100));
         }
 
         async function fetchOdds() {
-            const url = `https://api.the-odds-api.com/v4/sports/baseball_mlb/odds/?apiKey=${API_KEY}&regions=us&markets=h2h&oddsFormat=american`;
+            // Specifically hitting us2 for the Florida Hard Rock Key
+            const url = `https://api.the-odds-api.com/v4/sports/baseball_mlb/odds/?apiKey=${API_KEY}&regions=us,us2&markets=h2h&oddsFormat=american`;
             const tableBody = document.getElementById('oddsBody');
             
             try {
@@ -87,63 +76,60 @@
                 let masterList = [];
 
                 data.forEach(game => {
-                    const hr = game.bookmakers.find(b => b.key === 'hardrock') || { markets: [{ outcomes: [] }] };
-                    const gumbo = game.bookmakers.find(b => b.key === 'fanduel') || { markets: [{ outcomes: [] }] };
+                    // Hunt specifically for the Florida Hard Rock key
+                    const hr = game.bookmakers.find(b => b.key === 'hardrockbet_fl') || 
+                               game.bookmakers.find(b => b.key === 'hardrockbet');
+                    
+                    // Benchmark against DraftKings/FanDuel for the 'real' market speed
+                    const mkt = game.bookmakers.find(b => b.key === 'draftkings' || b.key === 'fanduel');
 
-                    [game.home_team, game.away_team].forEach(team => {
-                        const hrOutcome = hr.markets[0].outcomes.find(o => o.name === team);
-                        const gumboOutcome = gumbo.markets[0].outcomes.find(o => o.name === team);
-                        
-                        const hrLine = hrOutcome ? hrOutcome.price : "N/A";
-                        const gumboLine = gumboOutcome ? gumboOutcome.price : "N/A";
-                        
-                        const hrProb = calculateWinProb(hrLine);
-                        const gumboProb = calculateWinProb(gumboLine);
-                        const diff = (gumboProb - hrProb) * 100;
+                    if (hr && mkt) {
+                        [game.home_team, game.away_team].forEach(team => {
+                            const hrLine = hr.markets[0].outcomes.find(o => o.name === team)?.price;
+                            const mktLine = mkt.markets[0].outcomes.find(o => o.name === team)?.price;
+                            
+                            if (hrLine && mktLine) {
+                                const hrProb = getProb(hrLine);
+                                const mktProb = getProb(mktLine);
+                                const diff = (mktProb - hrProb) * 100;
 
-                        masterList.push({
-                            team,
-                            hrProb: (hrProb * 100).toFixed(1),
-                            gumboProb: (gumboProb * 100).toFixed(1),
-                            diff: diff.toFixed(2),
-                            hrLine,
-                            opponent: team === game.home_team ? game.away_team : game.home_team
+                                masterList.push({
+                                    team,
+                                    hrPct: (hrProb * 100).toFixed(1),
+                                    mktPct: (mktProb * 100).toFixed(1),
+                                    diff: diff.toFixed(2)
+                                });
+                            }
                         });
-                    });
+                    }
                 });
 
-                // Sort by Edge (Difference)
                 masterList.sort((a, b) => b.diff - a.diff);
 
-                tableBody.innerHTML = masterList.map(item => `
-                    <tr class="border-b border-slate-700/50 card-hover transition">
-                        <td class="p-4 font-bold text-blue-100">${item.team}</td>
-                        <td class="p-4 text-slate-300">${item.hrProb}%</td>
-                        <td class="p-4 text-slate-300 font-semibold">${item.gumboProb}%</td>
-                        <td class="p-4 font-black ${item.diff > 0 ? 'glow-green' : 'glow-red'}">
+                tableBody.innerHTML = masterList.length > 0 ? masterList.map(item => `
+                    <tr>
+                        <td class="p-5 text-slate-200">${item.team}</td>
+                        <td class="p-5 text-center text-slate-500">${item.hrPct}%</td>
+                        <td class="p-5 text-center text-slate-300">${item.mktPct}%</td>
+                        <td class="p-5 text-right font-bold ${item.diff > 0 ? 'glow-green' : 'glow-red'}">
                             ${item.diff > 0 ? '+' : ''}${item.diff}%
                         </td>
-                        <td class="p-4 font-mono text-blue-400">${item.hrLine > 0 ? '+' : ''}${item.hrLine}</td>
-                        <td class="p-4 text-slate-500 text-sm italic">${item.opponent}</td>
                     </tr>
-                `).join('');
+                `).join('') : `<tr><td colspan="4" class="p-10 text-center text-slate-500 italic">No Active FL Markets Found</td></tr>`;
 
-                timeLeft = 60; // Reset timer after successful fetch
+                timeLeft = 60;
             } catch (err) {
-                console.error("Fetch Error:", err);
+                tableBody.innerHTML = `<tr><td colspan="4" class="p-10 text-center text-red-400">API Connection Lost</td></tr>`;
             }
         }
 
-        // Countdown Timer
         setInterval(() => {
             timeLeft--;
             document.getElementById('countdown').innerText = timeLeft + 's';
             if (timeLeft <= 0) fetchOdds();
         }, 1000);
 
-        // Initial Load
         fetchOdds();
     </script>
 </body>
 </html>
-
